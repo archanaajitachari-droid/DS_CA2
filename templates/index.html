@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Heart Disease Prediction System</h1>
+            <p>Advanced Machine Learning System for Cardiovascular Risk Assessment</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <form id="predictionForm" action="/predict" method="post">
+                    <div class="form-grid">
+                        <!-- Basic Information -->
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="1" max="120" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sex">Sex</label>
+                            <select id="sex" name="sex" required>
+                                <option value="">Select Sex</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cp">Chest Pain Type</label>
+                            <select id="cp" name="cp" required>
+                                <option value="">Select Type</option>
+                                <option value="0">Typical Angina</option>
+                                <option value="1">Atypical Angina</option>
+                                <option value="2">Non-anginal Pain</option>
+                                <option value="3">Asymptomatic</option>
+                            </select>
+                        </div>
+
+                        <!-- Vital Signs -->
+                        <div class="form-group">
+                            <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                            <input type="number" id="trestbps" name="trestbps" min="50" max="250" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chol">Cholesterol (mg/dl)</label>
+                            <input type="number" id="chol" name="chol" min="100" max="600" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                            <select id="fbs" name="fbs" required>
+                                <option value="">Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                        <!-- Heart Measurements -->
+                        <div class="form-group">
+                            <label for="restecg">Resting ECG Results</label>
+                            <select id="restecg" name="restecg" required>
+                                <option value="">Select Result</option>
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Wave Abnormality</option>
+                                <option value="2">Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="thalach">Maximum Heart Rate Achieved</label>
+                            <input type="number" id="thalach" name="thalach" min="50" max="250" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exang">Exercise Induced Angina</label>
+                            <select id="exang" name="exang" required>
+                                <option value="">Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                        <!-- Additional Measurements -->
+                        <div class="form-group">
+                            <label for="oldpeak">ST Depression Induced by Exercise</label>
+                            <input type="number" id="oldpeak" name="oldpeak" min="0" max="10" step="0.1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="slope">Peak Exercise ST Segment</label>
+                            <select id="slope" name="slope" required>
+                                <option value="">Select Slope</option>
+                                <option value="0">Upsloping</option>
+                                <option value="1">Flat</option>
+                                <option value="2">Downsloping</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ca">Number of Major Vessels (0-3) Colored by Fluoroscopy</label>
+                            <select id="ca" name="ca" required>
+                                <option value="">Select Number</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="thal">Thalassemia</label>
+                            <select id="thal" name="thal" required>
+                                <option value="">Select Type</option>
+                                <option value="1">Normal</option>
+                                <option value="2">Fixed Defect</option>
+                                <option value="3">Reversible Defect</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">Analyze Risk Assessment</button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            {% if result %}
+            <div class="results-dashboard">
+                <div class="dashboard-header">
+                    <h2>Risk Assessment Dashboard</h2>
+                    <div class="timestamp">Analysis completed: Just now</div>
+                </div>
+                
+                <div class="results-grid">
+                    <!-- Main Prediction Card -->
+                    <div class="prediction-main-card">
+                        <div class="prediction-header">
+                            <div class="prediction-icon {{ 'high-risk' if result.prediction == 1 else 'low-risk' }}">
+                                <div class="icon-text">{{ '!' if result.prediction == 1 else '✓' }}</div>
+                            </div>
+                            <div class="prediction-title">
+                                <h3>{{ result.message }}</h3>
+                                <p class="prediction-subtitle">Risk Assessment Result</p>
+                            </div>
+                        </div>
+                        
+                        <div class="probability-section">
+                            <div class="circular-progress">
+                                <div class="progress-ring">
+                                    <svg width="120" height="120">
+                                        <circle class="progress-bg" cx="60" cy="60" r="50"></circle>
+                                        <circle class="progress-fill {{ 'high-risk' if result.prediction == 1 else 'low-risk' }}" 
+                                                cx="60" cy="60" r="50" 
+                                                style="stroke-dasharray: {{ "%.0f"|format((result.probability/100) * 314) }} 314; stroke-dashoffset: 0;"></circle>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="percentage">{{ "%.1f"|format(result.probability) }}%</span>
+                                        <span class="label">Probability</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="risk-indicators">
+                                <div class="indicator">
+                                    <span class="indicator-label">Risk Level:</span>
+                                    <span class="indicator-value {{ 'high-risk-text' if result.prediction == 1 else 'low-risk-text' }}">
+                                        {{ 'High' if result.prediction == 1 else 'Low' }}
+                                    </span>
+                                </div>
+                                <div class="indicator">
+                                    <span class="indicator-label">Confidence:</span>
+                                    <span class="indicator-value">{{ "%.1f"|format(result.probability) }}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detailed-analysis">
+                    <!-- Patient Data Summary -->
+                    <div class="patient-summary-card">
+                        <h4>Patient Profile</h4>
+                        <div class="patient-details">
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <span class="detail-icon">P</span>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Patient</span>
+                                        <span class="detail-value">{{ result.data.age }} years</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">G</span>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Gender</span>
+                                        <span class="detail-value">{{ 'Male' if result.data.sex == 1 else 'Female' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <span class="detail-icon">BP</span>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Blood Pressure</span>
+                                        <span class="detail-value">{{ result.data.trestbps }} mm Hg</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">CH</span>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Cholesterol</span>
+                                        <span class="detail-value">{{ result.data.chol }} mg/dl</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <span class="detail-icon">HR</span>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Max Heart Rate</span>
+                                        <span class="detail-value">{{ result.data.thalach }} bpm</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">EA</span>
+                                    <div class="detail-info">
+                                        <span class="detail-label">Exercise Angina</span>
+                                        <span class="detail-value">{{ 'Yes' if result.data.exang == 1 else 'No' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommendations -->
+                <div class="recommendations-card">
+                    <h4>Medical Recommendations</h4>
+                    <div class="recommendations-list">
+                        {% if result.prediction == 1 %}
+                        <div class="recommendation-item urgent">
+                            <span class="rec-icon">!</span>
+                            <div class="rec-content">
+                                <strong>Immediate Medical Consultation Recommended</strong>
+                                <p>Consider scheduling an appointment with a cardiologist for comprehensive evaluation.</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item">
+                            <span class="rec-icon">M</span>
+                            <div class="rec-content">
+                                <strong>Comprehensive Health Screening</strong>
+                                <p>Complete cardiac workup including ECG, stress test, and lipid profile analysis.</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="recommendation-item positive">
+                            <span class="rec-icon">✓</span>
+                            <div class="rec-content">
+                                <strong>Low Risk Profile Detected</strong>
+                                <p>Current indicators suggest minimal risk for cardiovascular disease.</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item">
+                            <span class="rec-icon">R</span>
+                            <div class="rec-content">
+                                <strong>Regular Health Monitoring</strong>
+                                <p>Continue routine health checkups and maintain healthy lifestyle practices.</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        <div class="recommendation-item">
+                            <span class="rec-icon">L</span>
+                            <div class="rec-content">
+                                <strong>Lifestyle Assessment</strong>
+                                <p>Review diet patterns, exercise routines, and stress management strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <footer>
+            <p>This system uses advanced machine learning algorithms to predict heart disease risk. Consult qualified healthcare professionals for medical diagnosis and treatment.</p>
+            <div class="footer-links">
+                <a href="/visualizations" class="viz-link">View Data Analytics</a>
+                <a href="/data" class="viz-link">View Prediction History</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Form validation
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            const form = e.target;
+            const inputs = form.querySelectorAll('input[required], select[required]');
+            
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!input.value) {
+                    isValid = false;
+                    input.classList.add('error');
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+            
+            if (!isValid) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+
+        // Remove error class on input
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>

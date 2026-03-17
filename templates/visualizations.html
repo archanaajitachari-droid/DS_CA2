@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Data Visualizations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .viz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .viz-item {
+            text-align: center;
+        }
+        
+        .viz-item h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .viz-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Heart Disease Data Analysis</h1>
+            <p>Exploratory Data Analysis and Visualizations</p>
+        </header>
+
+        <a href="/" class="back-btn">← Back to Prediction</a>
+
+        <div class="viz-container">
+            <h2>Dataset Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">Total Patients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">Features</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">13</div>
+                    <div class="stat-label">Clinical Features</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Target Variable</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="viz-container">
+            <h2>Feature Distributions and Relationships</h2>
+            <div class="viz-grid">
+                <div class="viz-item">
+                    <h3>Heart Disease Distribution</h3>
+                    <img src="{{ url_for('static', filename='heart_disease_distribution.png') }}" 
+                         alt="Heart Disease Distribution" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y0ZjRmNCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5OTkiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+';">
+                    <p>Distribution of patients with and without heart disease in the dataset</p>
+                </div>
+
+                <div class="viz-item">
+                    <h3>Age Distribution of Patients</h3>
+                    <img src="{{ url_for('static', filename='age_distribution.png') }}" 
+                         alt="Age Distribution" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y0ZjRmNCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5OTkiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+';">
+                    <p>Histogram showing the age distribution of patients in the study</p>
+                </div>
+
+                <div class="viz-item">
+                    <h3>Feature Correlation Heatmap</h3>
+                    <img src="{{ url_for('static', filename='correlation_heatmap.png') }}" 
+                         alt="Correlation Heatmap" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y0ZjRmNCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5OTkiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+';">
+                    <p>Correlation matrix showing relationships between all features</p>
+                </div>
+
+                <div class="viz-item">
+                    <h3>Chest Pain Type vs Heart Disease</h3>
+                    <img src="{{ url_for('static', filename='chest_pain_vs_heart_disease.png') }}" 
+                         alt="Chest Pain Analysis" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y0ZjRmNCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5OTkiPkltYWdlIG5vdCBhdmFpbGFibGU8L3RleHQ+PC9zdmc+';">
+                    <p>Relationship between chest pain types and heart disease occurrence</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="viz-container">
+            <h2>Model Performance</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">Random Forest Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">Logistic Regression Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">KNN Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">✅</div>
+                    <div class="stat-label">Best Model: Random Forest</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="viz-container">
+            <h2>Feature Information</h2>
+            <div class="feature-info">
+                <h3>Clinical Features Description:</h3>
+                <ul style="text-align: left; max-width: 800px; margin: 20px auto;">
+                    <li><strong>Age:</strong> Age of the patient in years</li>
+                    <li><strong>Sex:</strong> Gender (1 = male, 0 = female)</li>
+                    <li><strong>Chest Pain Type (cp):</strong> Type of chest pain experienced</li>
+                    <li><strong>Resting Blood Pressure (trestbps):</strong> Blood pressure in mm Hg</li>
+                    <li><strong>Cholesterol (chol):</strong> Serum cholesterol in mg/dl</li>
+                    <li><strong>Fasting Blood Sugar (fbs):</strong> > 120 mg/dl (1 = true, 0 = false)</li>
+                    <li><strong>Resting ECG (restecg):</strong> Resting electrocardiographic results</li>
+                    <li><strong>Maximum Heart Rate (thalach):</strong> Maximum heart rate achieved</li>
+                    <li><strong>Exercise Angina (exang):</strong> Exercise induced angina (1 = yes, 0 = no)</li>
+                    <li><strong>Oldpeak:</strong> ST depression induced by exercise</li>
+                    <li><strong>Slope:</strong> Peak exercise ST segment</li>
+                    <li><strong>Ca:</strong> Number of major vessels colored by fluoroscopy</li>
+                    <li><strong>Thal:</strong> Thalassemia (1 = normal, 2 = fixed defect, 3 = reversible defect)</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>Data visualization helps understand patterns and relationships in heart disease data</p>
+        </footer>
+    </div>
+</body>
+</html>
